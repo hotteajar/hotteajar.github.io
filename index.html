@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HOTTEAJAR — NSFW Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #fefcf6;
+      --surface: #ece8de;
+      --ink: #181818;
+      --muted: #6e6a63;
+      --accent: #c84b31;
+      --border: rgba(24, 24, 24, 0.14);
+      --radius: 24px;
+      --font-display: 'Instrument Serif', Georgia, serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --section-gap: 48px;
+      --anim-duration: 700ms;
+      --anim-easing: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .wrap {
+      width: min(1320px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* Sticky Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 68px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: calc(var(--radius) * 0.35);
+      background: var(--accent);
+      color: #fefcf6;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      font-size: 0.9rem;
+    }
+
+    .nav a {
+      position: relative;
+      padding-bottom: 2px;
+    }
+
+    .nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform var(--anim-duration) var(--anim-easing);
+    }
+
+    .nav a:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    /* Sections */
+    section {
+      padding-block: clamp(56px, calc(var(--section-gap) * 1.6), 112px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: var(--section-gap);
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(2.4rem, 5vw, 4.4rem);
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    /* Hero / Mission */
+    .hero {
+      padding-top: clamp(44px, 7vw, 84px);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(32px, 5vw, 72px);
+      align-items: end;
+    }
+
+    .hero-logo-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .hero-headline {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(3.2rem, 7.2vw, 6.6rem);
+      line-height: 0.94;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-headline em {
+      font-style: italic;
+    }
+
+    .hero-copy {
+      margin-top: 28px;
+      max-width: 56ch;
+      font-size: 1.08rem;
+      color: var(--ink);
+    }
+
+    .hero-frame {
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      aspect-ratio: 4 / 5;
+    }
+
+    .hero-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--anim-duration) var(--anim-easing);
+    }
+
+    .hero-frame:hover img {
+      transform: scale(1.03);
+    }
+
+    /* Team (Staggered Editorial Spread) */
+    .team-spread {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(24px, 3vw, 40px);
+      align-items: start;
+    }
+
+    .member:nth-child(2) {
+      margin-top: clamp(24px, 6vw, 84px);
+    }
+
+    .member:nth-child(3) {
+      margin-top: clamp(8px, 2.5vw, 32px);
+    }
+
+    .member-photo {
+      aspect-ratio: 3 / 4;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .member-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--anim-duration) var(--anim-easing);
+    }
+
+    .member:hover .member-photo img {
+      transform: scale(1.04);
+    }
+
+    .member-name {
+      margin: 4px 0 6px;
+      font-family: var(--font-display);
+      font-size: 2rem;
+      line-height: 1.05;
+      font-weight: 400;
+    }
+
+    .member-task {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Disciplines */
+    .discipline-row {
+      display: grid;
+      grid-template-columns: 90px 1.2fr 1.6fr auto;
+      gap: 24px;
+      align-items: baseline;
+      padding-block: 28px;
+      border-top: 1px solid var(--border);
+      transition: padding-left var(--anim-duration) var(--anim-easing);
+    }
+
+    .discipline-row:last-child {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .discipline-row:hover {
+      padding-left: 10px;
+    }
+
+    .discipline-name {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.2vw, 2.8rem);
+      line-height: 1;
+      font-weight: 400;
+    }
+
+    .discipline-desc {
+      margin: 0;
+      color: var(--muted);
+      max-width: 48ch;
+    }
+
+    .discipline-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink);
+    }
+
+    /* Projects Index + Accordion */
+    .project-item {
+      border-top: 1px solid var(--border);
+    }
+
+    .project-item:last-child {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .project-trigger {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 90px 1.5fr 1fr 1fr 36px;
+      gap: 20px;
+      align-items: center;
+      text-align: left;
+      padding-block: 22px;
+      transition: color var(--anim-duration) var(--anim-easing);
+    }
+
+    .project-trigger:hover .project-title {
+      color: var(--accent);
+      transform: translateX(6px);
+    }
+
+    .project-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 2.8vw, 2.4rem);
+      line-height: 1.05;
+      transition: transform var(--anim-duration) var(--anim-easing), color var(--anim-duration) var(--anim-easing);
+    }
+
+    .project-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows var(--anim-duration) var(--anim-easing);
+    }
+
+    .project-item.is-open .project-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .project-panel-inner {
+      overflow: hidden;
+    }
+
+    .project-details {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 28px;
+      padding: 0 0 28px 90px;
+      align-items: start;
+    }
+
+    .project-thumb {
+      border-radius: calc(var(--radius) * 0.65);
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .project-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 0.88rem;
+      transition: background var(--anim-duration) var(--anim-easing), transform var(--anim-duration) var(--anim-easing);
+    }
+
+    .btn-link:hover {
+      background: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* Floating Cursor Preview */
+    .floating-preview {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 280px;
+      aspect-ratio: 16 / 10;
+      border-radius: calc(var(--radius) * 0.65);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0;
+      transform: translate3d(-9999px, -9999px, 0) scale(0.94);
+      transition: opacity 280ms var(--anim-easing), transform 360ms var(--anim-easing);
+      box-shadow: 0 20px 50px rgba(24, 24, 24, 0.14);
+    }
+
+    .floating-preview.is-visible {
+      opacity: 1;
+      transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1);
+    }
+
+    .floating-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Support */
+    .support-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .support-card {
+      padding: 28px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      transition: transform var(--anim-duration) var(--anim-easing), border-color var(--anim-duration) var(--anim-easing);
+    }
+
+    .support-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .support-name {
+      margin: 8px 0;
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      line-height: 1;
+      font-weight: 400;
+    }
+
+    .support-perks {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .support-cta {
+      align-self: flex-start;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--ink);
+      font-size: 0.88rem;
+      transition: all var(--anim-duration) var(--anim-easing);
+    }
+
+    .support-card:hover .support-cta {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fefcf6;
+    }
+
+    /* Socials */
+    .social-row {
+      display: grid;
+      grid-template-columns: 1.2fr 1.8fr 48px;
+      gap: 20px;
+      align-items: baseline;
+      padding-block: 20px;
+      border-top: 1px solid var(--border);
+      transition: padding-inline var(--anim-duration) var(--anim-easing), color var(--anim-duration) var(--anim-easing);
+    }
+
+    .social-row:last-child {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .social-row:hover {
+      padding-inline: 12px;
+      color: var(--accent);
+    }
+
+    .social-name {
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 3vw, 2.5rem);
+      line-height: 1;
+    }
+
+    .social-note {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity var(--anim-duration) var(--anim-easing), transform var(--anim-duration) var(--anim-easing);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    footer {
+      padding-block: 36px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .team-spread,
+      .support-list,
+      .project-details {
+        grid-template-columns: 1fr;
+      }
+
+      .member:nth-child(2),
+      .member:nth-child(3) {
+        margin-top: 0;
+      }
+
+      .discipline-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .project-trigger {
+        grid-template-columns: 70px 1fr 32px;
+      }
+
+      .project-trigger .hide-sm {
+        display: none;
+      }
+
+      .project-details {
+        padding-left: 0;
+      }
+
+      .floating-preview {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#mission" id="brandLink"></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#mission">About</a>
+        <a href="#team">Team</a>
+        <a href="#disciplines">Disciplines</a>
+        <a href="#projects">Projects</a>
+        <a href="#support">Subscriptions</a>
+        <a href="#socials">Socials</a>
+      </nav>
+      <span class="mono" id="issueLabel"></span>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Mission / Hero -->
+    <section id="mission" class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="hero-logo-row">
+            <span class="brand-mark" id="heroMark"></span>
+            <span class="mono" id="heroTagline"></span>
+          </div>
+          <h1 class="hero-headline" id="heroHeadline"></h1>
+          <p class="hero-copy" id="heroCopy"></p>
+        </div>
+        <div class="hero-frame">
+          <img id="heroImage" alt="Editorial studio showcase" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Team (3 members) -->
+    <section id="team">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title">The <em>Team</em></h2>
+          <span class="mono">03 CONTRIBUTORS</span>
+        </div>
+        <div class="team-spread" id="teamGrid"></div>
+      </div>
+    </section>
+
+    <!-- 3. Disciplines -->
+    <section id="disciplines">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title">What We <em>Make</em></h2>
+          <span class="mono">DISCIPLINES</span>
+        </div>
+        <div id="disciplinesList"></div>
+      </div>
+    </section>
+
+    <!-- 4. Completed Projects -->
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title">Selected <em>Projects</em></h2>
+          <span class="mono">ARCHIVE</span>
+        </div>
+        <div id="projectsList"></div>
+      </div>
+    </section>
+
+    <!-- 5. Support -->
+    <section id="support">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title">Support <em>Us</em></h2>
+          <span class="mono">MEMBERSHIPS</span>
+        </div>
+        <div class="support-list" id="supportList"></div>
+      </div>
+    </section>
+
+    <!-- 6. Socials -->
+    <section id="socials">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title">Socials &amp; <em>Channels</em></h2>
+          <span class="mono">WHERE TO FIND US</span>
+        </div>
+        <div id="socialsList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span class="mono" id="footerCopy"></span>
+    <span class="mono">NOTHING ILLEGAL 100%</span>
+  </footer>
+
+  <div class="floating-preview" id="floatingPreview" aria-hidden="true">
+    <img id="floatingPreviewImg" alt="" />
+  </div>
+
+  <script>
+    const SITE_CONFIG = {
+      theme: {
+        bg: "#fefcf6",
+        surface: "#ece8de",
+        ink: "#181818",
+        muted: "#6e6a63",
+        accent: "#c84b31",
+        border: "rgba(24, 24, 24, 0.14)",
+        radius: "24px",
+        fontDisplay: "'Instrument Serif', Georgia, serif",
+        fontBody: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
+        fontMono: "'JetBrains Mono', ui-monospace, monospace",
+        sectionGap: "48px"
+      },
+      animations: {
+        durationMs: 700,
+        easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+        enableFloatingPreview: true
+      },
+      mission: {
+        logoText: "HOT TEA JAR",
+        mark: "HTJ",
+        issue: "EVERY DAY : EVERY WEEK : EVERY MONTH",
+        tagline: "INDEPENDENT NSFW ART & STORYTELLING TEAM",
+        headline: "We do NSFW <em>without exception</em>",
+        description:
+          "We are a compact creative studio crafting expressive illustrations, serialized comics, and short animated films. We are not judge nor make a limits. Hope you will find our works well for you. If it is not - text us - we will figure out how we can change it.",
+        coverImage: "https://images.wallpaperscraft.ru/image/single/lodka_gory_ozero_135258_1920x1200.jpg"
+      },
+      team: [
+        {
+          name: "Stan",
+          role: "3D Environment Artist",
+          task: "Make 3D Environment and scene composition. Like guns, deadlock and hot girls.",
+          photo: "https://images.wallpaperscraft.ru/image/single/lodka_gory_ozero_135258_1920x1200.jpg"
+        },
+        {
+          name: "Pam",
+          role: "Character Artist",
+          task: "Making characters and animate them. Our only girl. Love parties and kids. Looks harmless and naive. Unfortunately that is not true...",
+          photo: "https://images.wallpaperscraft.ru/image/single/lodka_gory_ozero_135258_1920x1200.jpg"
+        },
+        {
+          name: "Alex",
+          role: "Manager and Designer",
+          task: "The core of our team. Work without stop every day. Analize our intereses and making experiments with our genre work. If you see something off in our work - that is his fault",
+          photo: "https://images.wallpaperscraft.ru/image/single/lodka_gory_ozero_135258_1920x1200.jpg"
+        }
+      ],
+      disciplines: [
+        {
+          index: "01",
+          name: "Illustrations",
+          description: "Single shots from our main projects, some backstage and not fitted arts. Also we are making calendar cards, prints and other stuff",
+          tags: ["Single shots", "Concept", "Print"]
+        },
+        {
+          index: "02",
+          name: "Comics",
+          description: "Because some our fans have different preferences for format of our work, we also make comics as alternative for our video series",
+          tags: ["Alternative", "Comics", "Read"]
+        },
+        {
+          index: "03",
+          name: "Video & Motion",
+          description: "This is our main projects: animated shorts, video series, loopable gis and release teasers.",
+          tags: ["Shorts", "Animatics", "Series"]
+        }
+      ],
+      projects: [
+        {
+          year: "2026",
+          title: "Frieren Home Alone",
+          discipline: "Frieren Beyond Journey's End",
+          format: "Shots - Comics - Video",
+          summary: "Frieren stay alone in her room for all morning. What should she do to spend her time?",
+          url: "#projects",
+          preview: "https://images.wallpaperscraft.ru/image/single/lodka_gory_ozero_135258_1920x1200.jpg"
+        },
+        {
+          year: "2026",
+          title: "Welcome to Hogwarts",
+          discipline: "Harry Potter",
+          format: "Shots - Comics - Video",
+          summary: "Harry use his opportunity to leave his step-pervert-weirdo-family. But it is look like Hogwards bring new complates for Harry.",
+          url: "#projects",
+          preview: "https://images.wallpaperscraft.ru/image/single/lodka_gory_ozero_135258_1920x1200.jpg"
+        },
+        {
+          year: "2026",
+          title: "Welcome to Gravity Falls",
+          discipline: "Gravity Falls",
+          format: "Shots - Comics - Video",
+          summary: "Dipper and Mabel in their puberty time was sended to their Grand Uncle. What they gonna do whole summer with their new friends?",
+          url: "#projects",
+          preview: "https://images.wallpaperscraft.ru/image/single/lodka_gory_ozero_135258_1920x1200.jpg"
+        }
+      ],
+      support: [
+        {
+          platform: "Patreon",
+          tier: "Most suitable",
+          perks: "If you can, use Patreon as main subscription platform. After subscription you will recive invete link for reserve discord channel. In this channel you will get access to main private Discord channel and can choose which platform use",
+          url: "https://tinyurl.com/hotteajarpatreon"
+        },
+        {
+          platform: "SubscribeStar",
+          tier: "Alternative",
+          perks: "This is secodary way of subscription. After subscription you will recive invete link for reserve discord channel. In this channel you will get access to main private Discord channel and can choose which platform use",
+          url: "https://tinyurl.com/hotteajarsubscribestar"
+        },
+        {
+          platform: "Boosty",
+          tier: "Limited",
+          perks: "If you have no acces to Patreon or SubscribeStart you can use Boosty. After subscription you will recive invete link for reserve discord channel. In this channel you will get access to main private Discord channel and can choose which platform use",
+          url: "https://tinyurl.com/hotteajarboosty"
+        },
+        {
+          platform: "pixivFANBOX",
+          tier: "Not recommended",
+          perks: "If you live in asia, maybe you would like to use pixivFANBOX platform for subscription. But I highly recomend to avoid this way of subscription if other way is acceptable for you. After subscription you will recive invete link for reserve discord channel. In this channel you will get access to main private Discord channel and can choose which platform use",
+          url: "https://tinyurl.com/hotteajarfanbox"
+        },
+        {
+          platform: "Cryptocurrency",
+          tier: "Personal",
+          perks: "This way is complicated because we make decision not make own server for get payments. Also we dont wont to use side-way platforms. If you want to pay for subscription via Bitcoin or USDT - you can do it if you text us by your own. We can discuse how to accept your payment and give your access to our private platforms.",
+          url: "#socials"
+        }
+      ],
+      socials: [
+        { name: "Telegram", note: "This is our public free telegram channel. There you can get all free content without censorship", url: "https://t.me/+G_NhLxScz143Yjhi" },
+        { name: "Bluesky", note: "Diplicate of twitter. Have slight censorship. But mosly available all content", url: "https://bsky.app/profile/hotteajar.bsky.social" },
+        { name: "X / Twitter", note: "News updates. Have small censorship. Mosly single shots and short videos", url: "https://x.com/hotteajar" },
+        { name: "Instagram", note: "Just beutiful arts and shots. Huge censorship. Mostly on-cloth content", url: "https://www.instagram.com/hotteajar/" },
+        { name: "Pixiv", note: "Have all base free content. Small censorship. No cross-line shots", url: "https://www.pixiv.net/en/users/36693100" },
+        { name: "EPORNER", note: "Only video shots and previews. Small censorship", url: "https://www.eporner.com/profile/hotteajar/" },
+        { name: "MultPorn", note: "Only comics. No censorship", url: "https://multporn.net/users/hotteajar1" },
+        { name: "Hanime1", note: "Only videos. No censorship", url: "https://hanime1.me/user/2282376" },
+        
+      ]
+    };
+
+    function makeArtDataUrl(label, bg, accent, fg) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1100" viewBox="0 0 900 1100">
+        <rect width="900" height="1100" fill="${bg}"/>
+        <circle cx="670" cy="310" r="210" fill="${accent}" opacity="0.88"/>
+        <line x1="80" y1="880" x2="820" y2="880" stroke="${fg}" stroke-opacity="0.35" stroke-width="2"/>
+        <text x="80" y="965" fill="${fg}" font-family="Georgia, serif" font-size="64" letter-spacing="2">${label}</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function applyConfig(cfg) {
+      const root = document.documentElement;
+      const t = cfg.theme;
+      root.style.setProperty("--bg", t.bg);
+      root.style.setProperty("--surface", t.surface);
+      root.style.setProperty("--ink", t.ink);
+      root.style.setProperty("--muted", t.muted);
+      root.style.setProperty("--accent", t.accent);
+      root.style.setProperty("--border", t.border);
+      root.style.setProperty("--radius", t.radius);
+      root.style.setProperty("--font-display", t.fontDisplay);
+      root.style.setProperty("--font-body", t.fontBody);
+      root.style.setProperty("--font-mono", t.fontMono);
+      root.style.setProperty("--section-gap", t.sectionGap);
+      root.style.setProperty("--anim-duration", `${cfg.animations.durationMs}ms`);
+      root.style.setProperty("--anim-easing", cfg.animations.easing);
+
+      document.getElementById("brandLink").innerHTML =
+        `<span class="brand-mark">${cfg.mission.mark}</span><span>${cfg.mission.logoText}</span>`;
+      document.getElementById("issueLabel").textContent = cfg.mission.issue;
+      document.getElementById("heroMark").textContent = cfg.mission.mark;
+      document.getElementById("heroTagline").textContent = cfg.mission.tagline;
+      document.getElementById("heroHeadline").innerHTML = cfg.mission.headline;
+      document.getElementById("heroCopy").textContent = cfg.mission.description;
+      document.getElementById("heroImage").src = cfg.mission.coverImage;
+      document.getElementById("footerCopy").textContent = `© ${new Date().getFullYear()} ${cfg.mission.logoText}`;
+
+      document.getElementById("teamGrid").innerHTML = cfg.team
+        .map(
+          (m, i) => `
+          <article class="member reveal" style="transition-delay:${i * 90}ms">
+            <div class="member-photo"><img src="${m.photo}" alt="${m.name}" /></div>
+            <span class="mono">${m.role}</span>
+            <h3 class="member-name">${m.name}</h3>
+            <p class="member-task">${m.task}</p>
+          </article>`
+        )
+        .join("");
+
+      document.getElementById("disciplinesList").innerHTML = cfg.disciplines
+        .map(
+          (d, i) => `
+          <div class="discipline-row reveal" style="transition-delay:${i * 80}ms">
+            <span class="mono">${d.index}</span>
+            <h3 class="discipline-name">${d.name}</h3>
+            <p class="discipline-desc">${d.description}</p>
+            <div class="discipline-tags">${d.tags.map((tag) => `<span class="tag">${tag}</span>`).join("")}</div>
+          </div>`
+        )
+        .join("");
+
+      const projectsList = document.getElementById("projectsList");
+      projectsList.innerHTML = cfg.projects
+        .map(
+          (p, i) => `
+          <div class="project-item reveal" data-preview="${p.preview}" style="transition-delay:${i * 70}ms">
+            <button class="project-trigger" type="button" aria-expanded="false">
+              <span class="mono">${p.year}</span>
+              <span class="project-title">${p.title}</span>
+              <span class="mono hide-sm">${p.discipline}</span>
+              <span class="mono hide-sm">${p.format}</span>
+              <span class="mono">+</span>
+            </button>
+            <div class="project-panel">
+              <div class="project-panel-inner">
+                <div class="project-details">
+                  <div class="project-thumb"><img src="${p.preview}" alt="${p.title}" /></div>
+                  <div>
+                    <p style="margin:0">${p.summary}</p>
+                    <a class="btn-link" href="${p.url}">Open Project Notes ↗</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>`
+        )
+        .join("");
+
+      projectsList.querySelectorAll(".project-trigger").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = btn.closest(".project-item");
+          const open = item.classList.toggle("is-open");
+          btn.setAttribute("aria-expanded", String(open));
+          btn.lastElementChild.textContent = open ? "−" : "+";
+        });
+      });
+
+      document.getElementById("supportList").innerHTML = cfg.support
+        .map(
+          (s, i) => `
+          <article class="support-card reveal" style="transition-delay:${i * 75}ms">
+            <div>
+              <span class="mono">${s.tier}</span>
+              <h3 class="support-name">${s.platform}</h3>
+              <p class="support-perks">${s.perks}</p>
+            </div>
+            <a class="support-cta" href="${s.url}" target="_blank" rel="noopener noreferrer">Subscribe on ${s.platform} ↗</a>
+          </article>`
+        )
+        .join("");
+
+      document.getElementById("socialsList").innerHTML = cfg.socials
+        .map(
+          (s, i) => `
+          <a class="social-row reveal" href="${s.url}" target="_blank" rel="noopener noreferrer" style="transition-delay:${i * 60}ms">
+            <span class="social-name">${s.name}</span>
+            <span class="social-note">${s.note}</span>
+            <span class="mono">↗</span>
+          </a>`
+        )
+        .join("");
+
+      setupReveal();
+      setupFloatingPreview(cfg.animations.enableFloatingPreview);
+    }
+
+    function setupReveal() {
+      const els = document.querySelectorAll(".reveal");
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      els.forEach((el) => io.observe(el));
+    }
+
+    let previewRaf = null;
+    function setupFloatingPreview(enabled) {
+      const box = document.getElementById("floatingPreview");
+      const img = document.getElementById("floatingPreviewImg");
+      if (!enabled) {
+        box.classList.remove("is-visible");
+        return;
+      }
+
+      let targetX = -9999;
+      let targetY = -9999;
+      let currentX = -9999;
+      let currentY = -9999;
+
+      const tick = () => {
+        currentX += (targetX - currentX) * 0.14;
+        currentY += (targetY - currentY) * 0.14;
+        box.style.setProperty("--px", `${currentX}px`);
+        box.style.setProperty("--py", `${currentY}px`);
+        previewRaf = requestAnimationFrame(tick);
+      };
+      if (!previewRaf) tick();
+
+      document.querySelectorAll(".project-item").forEach((item) => {
+        item.addEventListener("pointerenter", (e) => {
+          if (window.innerWidth < 900) return;
+          img.src = item.dataset.preview;
+          targetX = e.clientX + 24;
+          targetY = e.clientY - 70;
+          if (currentX < -1000) {
+            currentX = targetX;
+            currentY = targetY;
+          }
+          box.classList.add("is-visible");
+        });
+        item.addEventListener("pointermove", (e) => {
+          targetX = e.clientX + 24;
+          targetY = e.clientY - 70;
+        });
+        item.addEventListener("pointerleave", () => {
+          box.classList.remove("is-visible");
+        });
+      });
+    }
+
+    applyConfig(SITE_CONFIG);
+  </script>
+</body>
+</html>
